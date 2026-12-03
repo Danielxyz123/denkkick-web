@@ -13,8 +13,9 @@
   .kopf { position: relative; background: linear-gradient(135deg, #3b2a8f, #5b3fd0 60%, #7a5cf0); color: #fff; padding: 56px 20px 72px; text-align: center; }
   .marke { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
   .marke span { color: #ffd166; }
+  @media (max-width: 480px) { .kopf { padding-top: 64px; } }   /* Platz für „Für Eltern“ */
   .kopf p { margin: 10px auto 0; max-width: 560px; font-size: 1.1rem; opacity: .92; }
-  main { max-width: 920px; margin: -40px auto 0; padding: 0 20px 40px; }
+  main { position: relative; z-index: 1; max-width: 920px; margin: -40px auto 0; padding: 0 20px 40px; }   /* Karten über dem Kopf */
   .spiele { display: flex; flex-wrap: wrap; gap: 20px; }
   .spiel { flex: 1 1 300px; background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px rgba(43, 30, 110, .12); display: flex; flex-direction: column; }
   .spiel img { width: 72px; height: 72px; border-radius: 18px; }
