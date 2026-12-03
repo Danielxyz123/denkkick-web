@@ -200,7 +200,7 @@
     return '<div class="karte" id="kind-' + esc(p.id) + '"><div class="kindkopf">' + bild(p) +
       '<h2>' + esc(p.name) + '</h2><span class="leise">Klasse ' + esc(p.klasse) + '</span>' +
       (D.aussehen[p.id] ? '' : '<button class="knopf hell klein" data-a="aussehen">Aussehen ändern</button>') + '</div>' + aussehenBereich(p) +
-      (plusAktiv() ? auswertung(p, false) + KS.lernstand.html(p, regel(p.id)) : auswertung(p, true) + plusWerbung()) + plusBereich(p) +
+      (plusAktiv() ? auswertung(p, false) + KS.lernstand.html(p, regel(p.id)) + (KS.wiederholen ? KS.wiederholen.html(p, regel(p.id)) : '') : auswertung(p, true) + plusWerbung()) + plusBereich(p) +
       '<div class="reihe" style="margin-top:14px;justify-content:flex-end"><button class="knopf hell klein" data-a="loeschen">Kind löschen</button></div></div>';
   }
 
@@ -209,6 +209,7 @@
     const k = document.getElementById('kind-' + p.id); if (!k) return;
     const r = regel(p.id);
     if (plusAktiv() && KS.lernstand) KS.lernstand.verdrahten(k, p, r, () => einstellungenSpeichern(p.name), zeichnen);
+    if (plusAktiv() && KS.wiederholen) KS.wiederholen.verdrahten(k, r, () => einstellungenSpeichern(p.name));
     k.querySelectorAll('[data-a]').forEach(b => {
       b.onclick = async () => {
         const a = b.getAttribute('data-a');

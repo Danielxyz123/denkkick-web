@@ -42,6 +42,8 @@ ZZ.modul({
                                        // In Klasse 1 wird automatisch vorgelesen – bei Bildaufgaben immer angeben!
       // Bilder ohne Lesen: ctx.bild.menge('apfel', 7), bildPlus, grosseZahl, froschStrahl, rechendreieck,
       //   rechenkette, stift, teilen (grafik/bild-objekte.js); Bild-Antworten: optionen: [{ wert, anzeige: svg }]
+      // weg: { art: 'plus', a, b },  // Plus: Lösungsweg Schritt für Schritt (Arten in daten/loesungswege-mathe.js:
+      //                              plus, minus, ergaenzen, wegnehmen, mal, malLuecke, geteilt; neue Art dort anmelden)
       erklaerung: a + ' + ' + b + ' = ' + (a + b)   // wird nach falscher Antwort gezeigt
     };
   }

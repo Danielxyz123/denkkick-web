@@ -369,7 +369,8 @@ window.ZZ = (function () {
        tiere       ctx = { P, ui }                  Tier-Bildschirm wurde gezeichnet (eigene Abschnitte füllen)
        kampfVorher ctx = { P, g, boss, extra, abbrechen }  vor dem Kampf; abbrechen = true verhindert ihn
        antwort     ctx = { P, aufgabe, richtig, wechsel }  nach jeder Antwort (Lernprotokoll, Training)
-       modulVorrang ctx = { profil, bereiche, ids, anteil }  ids/anteil setzen = diese Module bevorzugen (Training)
+       modulVorrang ctx = { profil, bereiche, ids, anteil }  ids/anteil setzen = diese Module bevorzugen (Training, Wiederholen)
+       loesung     ctx = { P, aufgabe, el }         Lösungskasten nach Fehler / „Zu schwer“ (Lösungsweg)
   */
   const haken = {};
   function bei(name, fn) { (haken[name] = haken[name] || []).push(fn); }

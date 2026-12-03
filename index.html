@@ -10,7 +10,7 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #241c4a; background: #f4f1ff; }
-  .kopf { background: linear-gradient(135deg, #3b2a8f, #5b3fd0 60%, #7a5cf0); color: #fff; padding: 56px 20px 72px; text-align: center; }
+  .kopf { position: relative; background: linear-gradient(135deg, #3b2a8f, #5b3fd0 60%, #7a5cf0); color: #fff; padding: 56px 20px 72px; text-align: center; }
   .marke { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
   .marke span { color: #ffd166; }
   .kopf p { margin: 10px auto 0; max-width: 560px; font-size: 1.1rem; opacity: .92; }
@@ -23,6 +23,11 @@
   .spiel p { margin: 12px 0 18px; color: #4a4370; flex: 1 1 auto; }
   .knopf { display: inline-block; text-align: center; background: #5b3fd0; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 14px; }
   .knopf:hover, .knopf:focus { background: #4a30bd; }
+  .eltern-link { position: absolute; top: 16px; right: 16px; color: #fff; text-decoration: none; font-weight: 700; font-size: .95rem; background: rgba(255, 255, 255, .16); border-radius: 999px; padding: 6px 14px; }
+  .eltern-link:hover, .eltern-link:focus { background: rgba(255, 255, 255, .28); }
+  .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
+  .knopf.zweit { background: #ece7ff; color: #3b2a8f; }
+  .knopf.zweit:hover, .knopf.zweit:focus { background: #ddd4ff; }
   .bald { opacity: .75; }
   .bald .platzhalterbild { width: 72px; height: 72px; border-radius: 18px; background: #e4def9; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
   .bald .knopf { background: #c9c0ea; cursor: default; }
@@ -34,6 +39,7 @@
 </head>
 <body>
 <header class="kopf">
+  <a class="eltern-link" href="zahlenzauber/eltern.html">👪 Für Eltern</a>
   <h1 class="marke">Denk<span>kick</span></h1>
   <p>Lernspiele, die Kinder gerne spielen – ohne Werbung, ohne Tracking.</p>
 </header>
@@ -44,7 +50,10 @@
       <h2>Zahlenzauber</h2>
       <span class="stufe">Mathe · Klasse 1–4</span>
       <p>Ein Mathe-Abenteuer mit Zauberwesen, Welten und Meisterprüfungen. Die Aufgaben passen sich dem Kind an und folgen dem Lehrplan.</p>
-      <a class="knopf" href="zahlenzauber/">Jetzt spielen</a>
+      <div class="knoepfe">
+        <a class="knopf" href="zahlenzauber/">Jetzt spielen</a>
+        <a class="knopf zweit" href="zahlenzauber/eltern.html">Elternportal</a>
+      </div>
     </section>
     <section class="spiel bald">
       <div class="platzhalterbild" aria-hidden="true">🔐</div>
@@ -59,7 +68,7 @@
   </ul>
 </main>
 <footer>
-  <a href="impressum.html">Impressum</a>·<a href="zahlenzauber/datenschutz.html">Datenschutz</a>
+  <a href="zahlenzauber/eltern.html">Elternportal</a>·<a href="impressum.html">Impressum</a>·<a href="zahlenzauber/datenschutz.html">Datenschutz</a>
 </footer>
 </body>
 </html>

@@ -7,8 +7,8 @@
     beschreibung: 'Stufe 1 mit Zwanzigerfeld, Stufe 2 ohne Bild, Stufe 3 Platzhalteraufgaben',
     erzeuge(stufe, ctx) {
       const c = h.zufall(stufe === 1 ? 2 : 4, 10), a = h.zufall(0, c), b = c - a;
-      if (stufe === 3) return { frage: a + ' + ☐ = ' + c, antwort: b, erklaerung: c + ' − ' + a + ' = ' + b };
-      return { frage: a + ' + ' + b + ' = ☐', antwort: c, bild: stufe === 1 ? ctx.bild.zwanzigerfeld(a, b) : null, erklaerung: a + ' + ' + b + ' = ' + c };
+      if (stufe === 3) return { frage: a + ' + ☐ = ' + c, antwort: b, erklaerung: c + ' − ' + a + ' = ' + b, weg: { art: 'ergaenzen', a, c } };
+      return { frage: a + ' + ' + b + ' = ☐', antwort: c, bild: stufe === 1 ? ctx.bild.zwanzigerfeld(a, b) : null, erklaerung: a + ' + ' + b + ' = ' + c, weg: { art: 'plus', a, b } };
     }
   });
 
@@ -16,8 +16,8 @@
     id: 'minus-10', titel: 'Minus bis 10', klassen: [1], bereich: 'zahlen', thema: 'Subtraktion', typ: 'eingabe', stufen: 3,
     erzeuge(stufe, ctx) {
       const a = h.zufall(3, 10), b = h.zufall(0, a), c = a - b;
-      if (stufe === 3) return { frage: a + ' − ☐ = ' + c, antwort: b, erklaerung: a + ' − ' + c + ' = ' + b };
-      return { frage: a + ' − ' + b + ' = ☐', antwort: c, bild: stufe === 1 ? ctx.bild.zwanzigerfeld(c, 0) : null, erklaerung: 'Von ' + a + ' nimmst du ' + b + ' weg. Es bleiben ' + c + '.' };
+      if (stufe === 3) return { frage: a + ' − ☐ = ' + c, antwort: b, erklaerung: a + ' − ' + c + ' = ' + b, weg: { art: 'wegnehmen', a, c } };
+      return { frage: a + ' − ' + b + ' = ☐', antwort: c, bild: stufe === 1 ? ctx.bild.zwanzigerfeld(c, 0) : null, erklaerung: 'Von ' + a + ' nimmst du ' + b + ' weg. Es bleiben ' + c + '.', weg: { art: 'minus', a, b } };
     }
   });
 
@@ -30,11 +30,11 @@
       if (stufe === 1) { a = h.zufall(11, 17); b = h.zufall(1, 19 - a); if (!plus) { a = h.zufall(12, 19); b = h.zufall(1, a - 10); } }
       else { a = h.zufall(4, 9); b = h.zufall(11 - a, 9); if (!plus) { a = h.zufall(11, 18); b = h.zufall(a - 9, 9); } }
       const c = plus ? a + b : a - b, op = plus ? ' + ' : ' − ';
-      if (stufe === 3) return { frage: a + op + '☐ = ' + c, antwort: b, erklaerung: a + op + b + ' = ' + c };
+      if (stufe === 3) return { frage: a + op + '☐ = ' + c, antwort: b, erklaerung: a + op + b + ' = ' + c, weg: { art: plus ? 'ergaenzen' : 'wegnehmen', a, c } };
       let erkl = a + op + b + ' = ' + c;
       if (stufe === 2 && plus) erkl = a + ' + ' + (10 - a) + ' = 10, dann + ' + (b - (10 - a)) + ' = ' + c;
       if (stufe === 2 && !plus) erkl = a + ' − ' + (a - 10) + ' = 10, dann − ' + (b - (a - 10)) + ' = ' + c;
-      return { frage: a + op + b + ' = ☐', antwort: c, bild: stufe === 2 && plus ? ctx.bild.zwanzigerfeld(a, b) : null, erklaerung: erkl };
+      return { frage: a + op + b + ' = ☐', antwort: c, bild: stufe === 2 && plus ? ctx.bild.zwanzigerfeld(a, b) : null, erklaerung: erkl, weg: { art: plus ? 'plus' : 'minus', a, b } };
     }
   });
 
@@ -109,7 +109,7 @@
         else { const za = h.zufall(3, 9), ae = h.zufall(0, 7), zb = h.zufall(1, za - 2), be = h.zufall(ae + 1, 9); a = za * 10 + ae; b = zb * 10 + be; }
       }
       const c = plus ? a + b : a - b;
-      return { frage: a + (plus ? ' + ' : ' − ') + b + ' = ☐', antwort: c, erklaerung: a + (plus ? ' + ' : ' − ') + b + ' = ' + c };
+      return { frage: a + (plus ? ' + ' : ' − ') + b + ' = ☐', antwort: c, erklaerung: a + (plus ? ' + ' : ' − ') + b + ' = ' + c, weg: { art: plus ? 'plus' : 'minus', a, b } };
     }
   });
 
@@ -118,8 +118,8 @@
     beschreibung: 'Stufe 1 Kernaufgaben (·1, ·2, ·5, ·10), Stufe 2 alle Reihen, Stufe 3 Platzhalter',
     erzeuge(stufe) {
       const reihe = stufe === 1 ? h.wahl([1, 2, 5, 10]) : h.zufall(2, 10), f = h.zufall(stufe === 1 ? 1 : 2, 10);
-      if (stufe === 3) return { frage: f + ' · ☐ = ' + f * reihe, antwort: reihe, erklaerung: f + ' · ' + reihe + ' = ' + f * reihe };
-      return { frage: f + ' · ' + reihe + ' = ☐', antwort: f * reihe, erklaerung: f + ' mal ' + reihe + ' ist ' + f * reihe };
+      if (stufe === 3) return { frage: f + ' · ☐ = ' + f * reihe, antwort: reihe, erklaerung: f + ' · ' + reihe + ' = ' + f * reihe, weg: { art: 'malLuecke', a: f, c: f * reihe } };
+      return { frage: f + ' · ' + reihe + ' = ☐', antwort: f * reihe, erklaerung: f + ' mal ' + reihe + ' ist ' + f * reihe, weg: { art: 'mal', a: f, b: reihe } };
     }
   });
 
@@ -127,7 +127,7 @@
     id: 'geteilt', titel: 'Geteilt durch', klassen: [2, 3], bereich: 'zahlen', thema: 'Division', typ: 'eingabe', stufen: 2,
     erzeuge(stufe) {
       const d = stufe === 1 ? h.wahl([2, 5, 10]) : h.zufall(2, 10), q = h.zufall(stufe === 1 ? 1 : 2, 10);
-      return { frage: d * q + ' : ' + d + ' = ☐', antwort: q, erklaerung: q + ' · ' + d + ' = ' + d * q + ', also ' + d * q + ' : ' + d + ' = ' + q };
+      return { frage: d * q + ' : ' + d + ' = ☐', antwort: q, erklaerung: q + ' · ' + d + ' = ' + d * q + ', also ' + d * q + ' : ' + d + ' = ' + q, weg: { art: 'geteilt', a: d * q, b: d } };
     }
   });
 
@@ -140,7 +140,7 @@
       else if (stufe === 2) { a = h.zufall(100, 800); b = h.zufall(1, 9) * 10; if (!plus) a += 100; }
       else { a = h.zufall(150, 700); b = h.zufall(120, 999 - a); if (!plus) { a = h.zufall(400, 999); b = h.zufall(110, a - 100); } }
       const c = plus ? a + b : a - b;
-      return { frage: a + (plus ? ' + ' : ' − ') + b + ' = ☐', antwort: c, erklaerung: a + (plus ? ' + ' : ' − ') + b + ' = ' + c };
+      return { frage: a + (plus ? ' + ' : ' − ') + b + ' = ☐', antwort: c, erklaerung: a + (plus ? ' + ' : ' − ') + b + ' = ' + c, weg: { art: plus ? 'plus' : 'minus', a, b } };
     }
   });
 })();

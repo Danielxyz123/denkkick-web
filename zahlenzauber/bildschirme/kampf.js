@@ -164,6 +164,7 @@
       const box = $('#aufgabe');
       const ri = el('div', 'loesung', '<b>Fast!</b><span>' + esc(a.erklaerung || ('Richtig ist ' + a.antwort)) + '</span><button class="knopf" id="weiter">Weiter</button>');
       box.appendChild(ri);
+      ZZ.ausloesen('loesung', { P: Z.P, aufgabe: a, el: ri });   // Plus: Lösungsweg
       ri.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       $('#weiter').onclick = () => Z.kampf.herzen <= 0 ? niederlage() : naechsteAufgabe();
       $('#weiter').focus();
@@ -184,6 +185,7 @@
     const rest = B.kampf.zuSchwerProKampf - Z.kampf.zuSchwer;
     const ri = el('div', 'loesung hilfe', '<b>Kein Problem!</b><span>So geht’s: ' + esc(a.erklaerung || ('Richtig ist ' + a.antwort)) + '</span><small>Danke! Wir haben uns die Aufgabe gemerkt. Jetzt kommt eine leichtere.' + (rest > 0 ? '' : ' (In diesem Kampf kannst du nicht mehr überspringen.)') + '</small><button class="knopf" id="weiter">Weiter</button>');
     box.appendChild(ri);
+    ZZ.ausloesen('loesung', { P: Z.P, aufgabe: a, el: ri });
     ri.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     $('#weiter').onclick = () => naechsteAufgabe();
     $('#weiter').focus();

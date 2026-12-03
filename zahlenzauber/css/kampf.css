@@ -101,6 +101,11 @@
 .zu-schwer:disabled { opacity: .45; }
 .loesung.hilfe { background: linear-gradient(180deg, #f1fbff, #def3ff); box-shadow: inset 0 0 0 2px #b6e2ff; }
 .loesung.hilfe b { color: #1f66d1; }
+/* Plus: Lösungsweg Schritt für Schritt (kern/loesungswege.js) */
+.loesungsweg { margin: 0; padding: 0 0 0 1.4em; text-align: left; max-width: 34em; font-weight: 600; line-height: 1.45; }
+.loesungsweg:empty { display: none; }
+.loesungsweg li { margin: 4px 0; animation: einblenden .3s; }
+.loesungsweg li:last-child { color: #1f7a4a; }
 .loesung small { font-weight: 700; color: var(--tinte-weich); }
 .ziffern .ok.breit { grid-column: span 3; height: 56px; }
 .ziffern .komma { font-size: 2rem; line-height: 1; }
