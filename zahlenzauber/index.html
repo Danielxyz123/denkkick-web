@@ -13,8 +13,9 @@
 <meta name="apple-mobile-web-app-title" content="Zahlenzauber">
 <link rel="apple-touch-icon" href="bilder/symbol-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="bilder/symbol-192.png">
-<link rel="stylesheet" href="kern/schriften/index.09fc96570d.css">
-<link rel="stylesheet" href="css/index-2.2aaa920f75.css">
+<link rel="stylesheet" href="kern/schriften/index.b756685af0.css">
+<link rel="stylesheet" href="kern/index-2.637bcd7776.css">
+<link rel="stylesheet" href="css/index-3.97bb0959c7.css">
 </head>
 <body>
 <script>
@@ -90,11 +91,15 @@
     <div class="blatt erstellen">
       <div class="vorschau" id="e-vorschau"></div>
       <div>
-        <label class="feldgruppe"><span>Name</span><input class="feld" id="e-name" maxlength="16" autocomplete="off"></label>
+        <!-- Pflicht sind nur Name und Klasse; Aussehen und Schuljahr sind freiwillig und später änderbar (Testkind 04.12.) -->
+        <label class="feldgruppe"><span>Wie heißt du?</span><input class="feld" id="e-name" maxlength="16" autocomplete="off"></label>
         <div class="feldgruppe klassenwahl"><span>In welche Klasse gehst du?</span><div class="wahlen" id="e-klasse"></div><small class="pflicht">Bitte wähle deine Klasse aus.</small></div>
-        <div class="feldgruppe"><span>Welches Quartal im Schuljahr?</span><div class="wahlen" id="e-quartal"></div><small class="anleitung">Automatisch: Das Spiel geht mit dem Kalender mit (Aug–Okt 1., Nov–Jan 2., Feb–Apr 3., Mai–Jul 4. Quartal).</small></div>
-        <div class="feldgruppe aussehen" id="e-aussehen"></div>
         <button class="knopf gold" id="e-fertig">Los geht's!</button>
+        <details class="mehr" id="e-mehr">
+          <summary>Aussehen und Schuljahr <small>freiwillig – geht auch später</small></summary>
+          <div class="feldgruppe aussehen" id="e-aussehen"></div>
+          <div class="feldgruppe"><span>Welches Quartal im Schuljahr?</span><div class="wahlen" id="e-quartal"></div><small class="anleitung">Automatisch: Das Spiel geht mit dem Kalender mit (Aug–Okt 1., Nov–Jan 2., Feb–Apr 3., Mai–Jul 4. Quartal).</small></div>
+        </details>
       </div>
     </div>
   </section>
@@ -165,7 +170,7 @@
     </div>
     <div class="blatt" id="el-konto-blatt" hidden>
       <h3>Elternkonto</h3>
-      <p class="anleitung">Mit einem Elternkonto sind alle Kinder-Profile auf jedem Gerät und in jedem Browser dabei – einfach dort anmelden. Gespeichert werden nur die E-Mail-Adresse und der Spielstand. <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a> Mit dem Anlegen eines Kontos gelten die <a href="nutzungsbedingungen.html" target="_blank" rel="noopener">Nutzungsbedingungen</a>.</p>
+      <p class="anleitung">Mit einem Elternkonto sind alle Kinder-Profile auf jedem Gerät und in jedem Browser dabei – einfach dort anmelden. Mit Konto speichern wir: Ihre E-Mail, die Spitznamen der Kinder und den Lernstand – auf einem Server in der EU. <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a> Mit dem Anlegen eines Kontos gelten die <a href="nutzungsbedingungen.html" target="_blank" rel="noopener">Nutzungsbedingungen</a>.</p>
       <div class="sicherung-status" id="el-konto-status"></div>
       <div class="reihe" style="justify-content:flex-start;margin-top:12px">
         <button class="knopf gruen" id="el-konto-an">Anmelden</button>
@@ -222,5 +227,5 @@
 </nav>
 
 <!-- Kern -->
-<script src="index.829ca12fd8.js"></script>
+<script src="index.52ee4c2b9f.js"></script>
 </body></html>

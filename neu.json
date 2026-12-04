@@ -1,7 +1,25 @@
 {
- "version": "2026.12.1",
- "stand": "1fee1f1",
+ "version": "2026.12.2",
+ "stand": "d9c54b1",
  "eintraege": [
+  {
+   "datum": "2026-12-04",
+   "titel": "Mehr Mathe, klarere Elternkonten",
+   "punkte": [
+    "Codeknacker Klasse 6: Brüche erweitern, kürzen und mit verschiedenen Nennern rechnen.",
+    "Lücken in Aufgaben und Tabellen sind jetzt echte Eingabefelder; Brüche stehen wie im Heft untereinander.",
+    "Beim Anmelden im Elternkonto fragen wir einmal nach Ihrer Einwilligung; Widerruf geht jederzeit über „Konto löschen“.",
+    "Zahlenzauber auf dem Handy: Der Knopf „Zaubern!“ ist im Kampf immer gut erreichbar."
+   ]
+  },
+  {
+   "datum": "2026-12-04",
+   "titel": "Neue Startseite",
+   "punkte": [
+    "Die Startseite ist aufgeräumt: Jüngere Kinder gehen durch das Tor zur Zauberwelt, ab Klasse 5 in die Agentenzentrale.",
+    "Oben gibt es jetzt „Vorlesen“ und eine besonders gut lesbare Schrift."
+   ]
+  },
   {
    "datum": "2026-12-03",
    "titel": "Schneller laden, sicher aktualisieren",
