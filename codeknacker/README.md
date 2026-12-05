@@ -17,11 +17,14 @@ Live auf **www.denkkick.de/codeknacker/** (seit 2026-12-03), Testversion auf tes
 | `daten/sektor-texte.js` | Texte der Missionsgebiete je Klasse (`ZZ.ckSektorText`), z. B. Kl. 6 Zahlen-Tresor: Brüche, Dezimalzahlen … |
 | `daten/lehrplan.js` | **Quartale:** ab welchem Quartal ein Thema je Klasse dran ist (gleiches Format wie Zahlenzauber, ausgewertet von `kern/engine.js`) |
 | `daten/loesungswege-k5.js`, `-k6.js` | Lösungswege (Plus) für den fachneutralen Kern `kern/loesungswege.js` |
+| `daten/bereich-ck.js` | Bereich `ck` beim Bereichs-Schema `DK.schema` (Felder unter `P.ck` + Lernstand, Zeilen in `kern/feldkatalog.json`, ADR 0008); neues Feld → hier und im Katalog ergänzen |
 | `css/codeknacker.css` | Neon-/Terminal-Design, keine externen Schriften |
 
 ## Gemeinsamer Kern (eine Quelle, nicht kopiert)
 
 `index.html` lädt aus `../kern/` (auch `server.js` + `verbindung.js`): Engine (Schwierigkeit, Themenwahl), Schema, Sicherung, **Elternkonto** (`konto.js`), Lernprotokoll, Lernstand, **Wiederholen**, **Lösungswege**. Online kopiert der Workflow diese Dateien nach `/kern/`. Plus-Regeln liest `kern/spiel.js` über `ZZ.spielzeiten.gemerkteRegel`.
+
+**Sperren, Zeiten & Labor** (Welle 3, Kern `DK.sperren`/`DK.sperrbild`, Welt „agenten“): `index.html` lädt `../kern/sperren.js`, `rahmen.js`, `sperren-ansicht.js`, `rahmen.css` und die gemeinsame Anbindung `../kern/sperren-anbindung.js` (eine Quelle mit Zahlenzauber, Kern-Baustein). `bildschirme/zentrale.js` ruft `ZZ.sperrenAnbinden({ welt: 'agenten', wurzel: '../', labor: '../games/', tuerNach: '#sektoren' })`. Ruhestellen: Zentrale, Missionsstart (`kampfVorher`), zwischen zwei Aufgaben (`aufgabeVorher`, erst nach dem Nachlauf von höchstens 10 Min.; die Mission endet, Hinweis „Zur Zentrale“). Agentenwahl und Elternbereich zählen nicht (`profilwahl`, `eltern`). Ansage unter dem Kopf, Labor-Tür unter den Missionsgebieten (nur wenn das Labor veröffentlicht ist). Details: README der Wurzel, „Sperren, Zeiten & Labor“.
 
 - **Spielstand:** derselbe Browser-Speicher (`zahlenzauber.v1`) wie Zahlenzauber. Ein Kind = ein Profil; Codeknacker zeigt Kinder mit Klasse 5–6. Eigene Daten unter `P.ck` (Schema-Feld). Lernstand je Modul in `P.stand['ck-…']`.
 - **Elternkonto:** gleiche Anmeldung und gleicher Abgleich. Erwartete Bildschirm-Kennungen: `s-profile`, `s-karte`, `s-eltern`, `el-konto-*`.
@@ -51,7 +54,7 @@ Lehrplan: Q1 gleichnamig, Q2 ungleichnamig, Q3 mal und geteilt. „Brüche erken
   Missionsgebiete („Missionsgebiet …: … Sicherheitsstufe …“), Farben, Themen-Schalter im Elternbereich; der Tresor meldet
   „x von 6 Schlössern geknackt“.
 - Tastatur: sichtbarer Fokusrahmen (gelb), nach jeder neuen Aufgabe liegt der Fokus in der Aufgabe (erste Antwort bzw.
-  Aufgabenfeld); Enter auf einem Knopf löst nur diesen aus (nicht zusätzlich das Seiten-Kürzel).
+  Aufgabenfeld); Enter auf einem Knopf löst nur diesen aus (nicht zusätzlich das Seiten-Kürzel) – außer auf einer Taste des Tastenfelds: dort knackt Enter (Maus und Tastatur gemischt).
 - **Lücken als echtes Feld (DK.formel 1.0.0):** Aufgaben mit Lücke liefern `formel` (eine Zeile oder mehrere, z. B.
   `x + 5 = 12` und darunter `x = ☐`) mit genau einem Feld `antwort`. Brüche stehen als Zähler über Nenner, die Lücke
   sitzt an ihrer Stelle (Zähler, Hochzahl, Basis …). Tastenfeld und Tastatur schreiben ins Feld, Tippen ins Feld geht
@@ -64,11 +67,15 @@ Lehrplan: Q1 gleichnamig, Q2 ungleichnamig, Q3 mal und geteilt. „Brüche erken
 - **Konto:** Die Mission meldet sich über `G.konto.beschaeftigt` als beschäftigt (`G.missionLaeuft`: Tresor läuft oder
   sein Bildschirm ist offen) – das „Verbunden“-Fenster kommt erst danach.
 - Bilder in `.bild` brechen um (zwei Bruchstreifen untereinander unter ~640 px) und werden nie breiter als die Aufgabe.
+- **Lösungsbild:** Liefert eine Aufgabe `loesungBild` (SVG), ersetzt es nach einem Fehler oder „Zu schwer“ das Aufgabenbild –
+  z. B. „Große Zahlen lesen“: Aufgabe mit leerer Stellenwerttafel, Lösung mit gefüllter Tafel und markierter Spalte.
+- **Tageszeile der Zentrale** zählt nur richtige Aufgaben („Heute: 10 Aufgaben richtig gelöst.“) – dieselbe Einheit wie
+  die Labor-Tür („Noch 14 Aufgaben“ = richtige Aufgaben bis zum Labor, Kern `DK.sperren`). Kein „x von y“, das wie ein Ziel wirkt.
 
 ## Neues Modul
 
 1. In die passende Datei `module/k<Klasse>-<Sektor>.js` (oder neue Datei + Eintrag in `index.html`).
-2. Aufbau wie `modules/_vorlage.js`, Kennung mit `ck-`, Klassen z. B. `[6]` oder `[5, 6]`, Bilder über `ZZ.plot`, Hilfen über `ZZ.ckHilfen`.
+2. Aufbau wie `modules/_vorlage.js`, Kennung mit `ck-`, Klassen z. B. `[6]` oder `[5, 6]`, Bilder über `ZZ.plot`, Hilfen über `ZZ.ckHilfen`; optional `loesungBild` (s. o.).
 3. Lücke in einer Rechnung: `...formelAufgabe('Kürze:', F.reihe(F.bruch(6, 8), F.gleich, F.bruch(feld(3), 4)))` (F = `DK.formel`),
    Lücke in einer Wertetabelle: `Object.assign(tabellenAufgabe('Ergänze die Tabelle:', ['x', 'y'], xs, ys, f), { antwort: ys[f], … })`;
    nie „☐“ als Text – `tests/codeknacker.test.js` prüft das für alle Module.
@@ -79,4 +86,4 @@ Lehrplan: Q1 gleichnamig, Q2 ungleichnamig, Q3 mal und geteilt. „Brüche erken
 
 ## Noch offen
 
-Plus-Lernzeiten (Sperre) im Codeknacker, Codeknacker-Module im Elternportal, Offline-App (Service Worker), interaktive Grafiken (Punkte selbst setzen), Boss-Tresor.
+Codeknacker-Module im Elternportal, Offline-App (Service Worker), interaktive Grafiken (Punkte selbst setzen), Boss-Tresor.
